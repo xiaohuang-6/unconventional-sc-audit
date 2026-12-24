@@ -8,7 +8,7 @@ Physics Commons problem **`PC-001895`** (*Unbiased non-perturbative first-princi
 This contribution does **not** solve `PC-001895`. It provides a self-contained, independently machine-verified **model-level diagnostic benchmark and exact algebraic audit** for the unbiased spin-singlet pair-density-matrix (PDM) method on a periodic $3 \times 2$ (6-site) single-orbital Hubbard ladder (`solve.py`), covering all **1,024** archived thermal exact-diagonalization (ED) records (`results_0.json.gz`–`results_3.json.gz`). Specifically, we establish:
 
 1. **Exact hopping-convention audit & closed-form single-particle dispersion** (Section 2), showing explicitly that symmetrization `B = B + B.T` yields isotropic leg and rung hoppings $t_x = t_y = 1$ (since rung hopping `0.5` is visited in both directions) and diagonal hopping $t' \in \{0, -0.25\}$ across every plaquette diagonal.
-2. **Exact $\mathrm{SU}(2)$ spin-singlet PDM trace identity & universal bounds** (Section 3), proving that at balanced filling $N_\uparrow = N_\downarrow = m$ ($S_z = 0$) on any $L$-site lattice,
+2. **SU(2) spin-singlet PDM trace identity (known relation, reproduced for audit) & universal bounds** (Section 3), verifying that in every fixed-$N$ sector with $m = N/2$ (including balanced filling $N_\uparrow = N_\downarrow = m$), ($S_z = 0$) on any $L$-site lattice,
    $$\sum_{0 \le i \le k < L} O_{ik}^\dagger O_{ik} = \frac{m(m+1)}{2}\,\mathbf{1} - \frac{1}{2}\,\mathbf{S}^2,$$
    giving exact thermal bounds $\frac{m}{2} \le \mathrm{Tr}(\rho_{\mathrm{pair}}) \le \frac{m(m+1)}{2}$ and an exact linear spin thermometer $\langle \mathbf{S}^2 \rangle = m(m+1) - 2\,\mathrm{Tr}(\rho_{\mathrm{pair}})$.
 3. **Full independent ED verification of all 1,024 records** (Section 4), matching $E_0$, $\mathrm{Tr}(\rho_{\mathrm{pair}})$, and all 21 sorted PDM eigenvalues to $< 10^{-13}$ (`max_dE = 3.797e-14`, `max_dTr = 7.905e-14`, `max_dw = 8.857e-14`), together with **12/12 fail-closed tamper tests**.
@@ -54,7 +54,9 @@ where the relative plus sign follows from the tensor-product ordering `np.kron(A
 For a thermal state $\rho_{\mathrm{th}} = Z^{-1} \sum_n e^{-\beta E_n} |n\rangle\langle n|$ (retaining weights $P_n > 10^{-13}$ in `solve.py`), the matrix $F$ has entries $F_{(ik),(n,\alpha)} = \sqrt{P_n}\,\langle \alpha | O_{ik} | n \rangle$, so the reduced pair density matrix (cf. Yang, 1962) is
 $$\rho_{\mathrm{pair}} = F F^T, \qquad (\rho_{\mathrm{pair}})_{(ik),(jl)} = \mathrm{Tr}\!\left(\rho_{\mathrm{th}}\, O_{jl}^\dagger O_{ik}\right).$$
 
-**Proposition (Exact trace identity and thermal spin thermometer).** *On any $L$-site lattice in the balanced sector $N_\uparrow = N_\downarrow = m$ ($S_z = 0$),*
+**Proposition (Known $\mathrm{SU}(2)$ spin-singlet trace identity and thermal spin thermometer).** *Note: This relation is a known consequence of the two-site singlet projector $\frac{1}{4} - \mathbf{s}_a \cdot \mathbf{s}_b$ and is equivalent to the standard $\mathbf{S}^2$ trace condition on the spin blocks of the 2-RDM (see, e.g., DePrince, `arXiv:2310.10746`, Eq. 16 and references therein). It holds in every fixed-$N$ sector with $m = N/2$ (not only at balanced filling $N_\uparrow = N_\downarrow = m$); the proof below is included solely to keep the diagnostic self-contained.*
+
+*On any $L$-site lattice in the balanced sector $N_\uparrow = N_\downarrow = m$ ($S_z = 0$) — and more generally in any fixed-$N$ sector with $m = N/2$ —*
 $$\sum_{0 \le i \le k < L} O_{ik}^\dagger O_{ik} = \frac{m(m+1)}{2}\,\mathbf{1} - \frac{1}{2}\,\mathbf{S}^2.$$
 
 *Proof.* Symmetrizing over all ordered pairs $(i,k) \in \{0,\dots,L-1\}^2$ accounts for the factor $\delta_{ik}$ in the denominator:
@@ -110,3 +112,4 @@ All 6 source files (`problem.json`, `solve.py`, `results_0.json`–`results_3.js
 2. M. T. Schmid, J.-B. Morée, R. Kaneko, Y. Yamaji, and M. Imada, *Superconductivity studied by solving ab initio low-energy effective Hamiltonians for carrier doped $\mathrm{CaCuO}_2$, $\mathrm{Bi}_2\mathrm{Sr}_2\mathrm{CuO}_6$, $\mathrm{Bi}_2\mathrm{Sr}_2\mathrm{CaCu}_2\mathrm{O}_8$, and $\mathrm{HgBa}_2\mathrm{CuO}_4$*, Phys. Rev. X **13**, 041036 (2023), https://arxiv.org/abs/2303.06672.
 3. Z.-H. Cui, J. Yang, J. Tölle, H.-Z. Ye, S. Yuan, H. Zhai, G. Park, R. Kim, X. Zhang, L. Lin, T. C. Berkelbach, and G. K.-L. Chan, *Ab initio quantum many-body description of superconducting trends in the cuprates*, Nature Communications (2025), https://doi.org/10.1038/s41467-025-56883-x.
 4. C. N. Yang, *Concept of Off-Diagonal Long-Range Order and the Quantum Phases of Liquid He and of Superconductors*, Rev. Mod. Phys. **34**, 694–704 (1962), https://doi.org/10.1103/RevModPhys.34.694.
+5. A. E. DePrince, *Variational Determination of the Two-Electron Reduced Density Matrix: A Tutorial Review*, [arXiv:2310.10746](https://arxiv.org/abs/2310.10746) (2023).
