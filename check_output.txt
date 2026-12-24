@@ -1,0 +1,13 @@
+PC-001895 VERIFICATION PASS
+manifest_artifacts_verified: 6/6
+sp_dispersion_tp_0.00: [-3.0, -1.0, 0.0, 0.0, 2.0, 2.0] (max_err=8.882e-16)
+sp_dispersion_tp_-0.25: [-2.5, -1.5, -0.25, -0.25, 2.25, 2.25] (max_err=9.437e-16)
+effective_hopping: tx=1.0, ty=1.0 (2*0.5 after symmetrization), tp in {0.0, -0.25}
+su2_trace_identity_m2: dim=225, max_err=4.441e-16
+su2_trace_identity_m3: dim=400, max_err=8.882e-16
+ed_records_verified: 1024/1024 (max_dE=4.619e-14, max_dTr=1.252e-13, max_dw=6.743e-14)
+  results_0.json.gz: N=4 tp=0.0 max_w1=1.016976@(U=6.1935,T=0.03,w2=0.950631) gt1=37/256 Tr=[2.255818,3.000000] max_S2=0.000000 rung<=0.5
+  results_1.json.gz: N=4 tp=-0.25 max_w1=1.026799@(U=7.7419,T=0.03,w2=0.955263) gt1=52/256 Tr=[2.162928,3.000000] max_S2=0.000000 rung<=0.5
+  results_2.json.gz: N=6 tp=0.0 max_w1=1.000000@(U=0.0000,T=0.03,w2=1.000000) gt1=0/256 Tr=[4.879181,5.999907] hi_S2(n=13,U=[0.000,4.645]) rung>0.5(n=19,U=[5.032,12.000])
+  results_3.json.gz: N=6 tp=-0.25 max_w1=1.000000@(U=0.0000,T=0.03,w2=1.000000) gt1=0/256 Tr=[4.899471,5.999870] hi_S2(n=15,U=[0.000,5.419]) rung>0.5(n=17,U=[5.806,12.000])
+tamper_tests_rejected: 12/12

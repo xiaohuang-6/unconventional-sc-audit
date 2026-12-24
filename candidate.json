@@ -1,0 +1,100 @@
+{
+  "schema": "pc-candidate-v1",
+  "problem_id": "PC-001895",
+  "title": "Unbiased non-perturbative first-principles prediction of unconventional superconductivity",
+  "status": "partially_resolved",
+  "contribution_type": "exact_su2_pdm_trace_identity_hopping_audit_and_6site_hubbard_ed_verification",
+  "hopping_audit": {
+    "lattice": "periodic 3x2 Hubbard ladder (6 sites)",
+    "effective_tx": 1.0,
+    "effective_ty": 1.0,
+    "ty_note": "raw parameter 0.5 is visited in both directions and doubled by B = B + B.T",
+    "diagonal_tp_values": [0.0, -0.25],
+    "dispersion": "eps(kx, ky) = -2*cos(kx) - cos(ky) - 2*tp*cos(kx)*cos(ky)",
+    "sp_spectrum_tp_0": [-3.0, -1.0, 0.0, 0.0, 2.0, 2.0],
+    "sp_spectrum_tp_-0.25": [-2.5, -1.5, -0.25, -0.25, 2.25, 2.25],
+    "max_dispersion_error": 9.437e-16
+  },
+  "su2_trace_identity": {
+    "formula": "sum_{0 <= i <= k < L} O_{ik}^dag O_{ik} = (m*(m+1)/2)*I - (1/2)*S^2",
+    "thermal_bounds": "[m/2, m*(m+1)/2]",
+    "spin_thermometer": "<S^2> = m*(m+1) - 2*Tr(rho_pair)",
+    "operator_error_m2_dim225": 4.441e-16,
+    "operator_error_m3_dim400": 8.882e-16
+  },
+  "results_audit": {
+    "files": ["results_0.json.gz", "results_1.json.gz", "results_2.json.gz", "results_3.json.gz"],
+    "records_verified": 1024,
+    "hamiltonians_rediagonalized": 128,
+    "max_dE": 3.797e-14,
+    "max_dTr": 7.905e-14,
+    "max_dw": 8.857e-14,
+    "datasets": [
+      {
+        "file": "results_0.json.gz",
+        "N": 4,
+        "m": 2,
+        "tp": 0.0,
+        "max_lambda1": 1.016976,
+        "max_lambda1_U": 6.193548,
+        "max_lambda1_T": 0.03,
+        "max_lambda1_lambda2": 0.950631,
+        "gt1_count": 37,
+        "trace_min": 2.255818,
+        "trace_max": 3.0
+      },
+      {
+        "file": "results_1.json.gz",
+        "N": 4,
+        "m": 2,
+        "tp": -0.25,
+        "max_lambda1": 1.026799,
+        "max_lambda1_U": 7.741935,
+        "max_lambda1_T": 0.03,
+        "max_lambda1_lambda2": 0.955263,
+        "gt1_count": 52,
+        "trace_min": 2.162928,
+        "trace_max": 3.0
+      },
+      {
+        "file": "results_2.json.gz",
+        "N": 6,
+        "m": 3,
+        "tp": 0.0,
+        "max_lambda1": 1.0,
+        "gt1_count": 0,
+        "trace_min": 4.879181,
+        "trace_max": 5.999907,
+        "hi_S2_U_range_T003": [0.0, 4.645],
+        "rung_dom_U_range_T003": [5.032, 12.0]
+      },
+      {
+        "file": "results_3.json.gz",
+        "N": 6,
+        "m": 3,
+        "tp": -0.25,
+        "max_lambda1": 1.0,
+        "gt1_count": 0,
+        "trace_min": 4.899471,
+        "trace_max": 5.99987,
+        "hi_S2_U_range_T003": [0.0, 5.419],
+        "rung_dom_U_range_T003": [5.806, 12.0]
+      }
+    ],
+    "ab_initio_tc_claimed": false,
+    "thermodynamic_odlro_claimed": false
+  },
+  "verification": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 bash verify.sh",
+    "check_output_sha256": "e5f93d6a11963acd64924f9df835eeb4a6a65f61975ced398b31bb2726e0f840",
+    "byte_identical_two_runs": true,
+    "tamper_tests_rejected": 12,
+    "tamper_tests_total": 12
+  },
+  "literature_references": [
+    "https://doi.org/10.1088/1361-648x/ac2864",
+    "https://arxiv.org/abs/2303.06672",
+    "https://doi.org/10.1038/s41467-025-56883-x",
+    "https://doi.org/10.1103/RevModPhys.34.694"
+  ]
+}
